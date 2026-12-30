@@ -443,6 +443,7 @@ type ExecJobConfig struct {
 	middlewares.SaveConfig    `mapstructure:",squash"`
 	middlewares.MailConfig    `mapstructure:",squash"`
 	middlewares.GotifyConfig  `mapstructure:",squash"`
+	middlewares.PingConfig    `mapstructure:",squash"`
 	FromDockerLabel           bool `mapstructure:"fromDockerLabel"`
 }
 
@@ -452,6 +453,7 @@ func (c *ExecJobConfig) buildMiddlewares() {
 	c.ExecJob.Use(middlewares.NewSave(&c.SaveConfig))
 	c.ExecJob.Use(middlewares.NewMail(&c.MailConfig))
 	c.ExecJob.Use(middlewares.NewGotify(&c.GotifyConfig))
+	c.ExecJob.Use(middlewares.NewPing(&c.PingConfig))
 }
 
 // RunServiceConfig contains all configuration params needed to build a RunJob
@@ -462,6 +464,7 @@ type RunServiceConfig struct {
 	middlewares.SaveConfig    `mapstructure:",squash"`
 	middlewares.MailConfig    `mapstructure:",squash"`
 	middlewares.GotifyConfig  `mapstructure:",squash"`
+	middlewares.PingConfig    `mapstructure:",squash"`
 }
 
 type RunJobConfig struct {
@@ -471,6 +474,7 @@ type RunJobConfig struct {
 	middlewares.SaveConfig    `mapstructure:",squash"`
 	middlewares.MailConfig    `mapstructure:",squash"`
 	middlewares.GotifyConfig  `mapstructure:",squash"`
+	middlewares.PingConfig    `mapstructure:",squash"`
 
 	// Added for backward compatibility with tests
 	Pull string `default:"true"`
@@ -482,6 +486,7 @@ func (c *RunJobConfig) buildMiddlewares() {
 	c.RunJob.Use(middlewares.NewSave(&c.SaveConfig))
 	c.RunJob.Use(middlewares.NewMail(&c.MailConfig))
 	c.RunJob.Use(middlewares.NewGotify(&c.GotifyConfig))
+	c.RunJob.Use(middlewares.NewPing(&c.PingConfig))
 }
 
 // LocalJobConfig contains all configuration params needed to build a RunJob
@@ -492,6 +497,7 @@ type LocalJobConfig struct {
 	middlewares.SaveConfig    `mapstructure:",squash"`
 	middlewares.MailConfig    `mapstructure:",squash"`
 	middlewares.GotifyConfig  `mapstructure:",squash"`
+	middlewares.PingConfig    `mapstructure:",squash"`
 	FromDockerLabel           bool `mapstructure:"fromDockerLabel" default:"false"`
 }
 
@@ -501,6 +507,7 @@ func (c *LocalJobConfig) buildMiddlewares() {
 	c.LocalJob.Use(middlewares.NewSave(&c.SaveConfig))
 	c.LocalJob.Use(middlewares.NewMail(&c.MailConfig))
 	c.LocalJob.Use(middlewares.NewGotify(&c.GotifyConfig))
+	c.LocalJob.Use(middlewares.NewPing(&c.PingConfig))
 }
 
 func (c *RunServiceConfig) buildMiddlewares() {
@@ -509,6 +516,7 @@ func (c *RunServiceConfig) buildMiddlewares() {
 	c.RunServiceJob.Use(middlewares.NewSave(&c.SaveConfig))
 	c.RunServiceJob.Use(middlewares.NewMail(&c.MailConfig))
 	c.RunServiceJob.Use(middlewares.NewGotify(&c.GotifyConfig))
+	c.RunServiceJob.Use(middlewares.NewPing(&c.PingConfig))
 }
 
 // LifecycleJobConfig contains all configuration params needed to build a LifecycleJob
@@ -519,6 +527,7 @@ type LifecycleJobConfig struct {
 	middlewares.SaveConfig    `mapstructure:",squash"`
 	middlewares.MailConfig    `mapstructure:",squash"`
 	middlewares.GotifyConfig  `mapstructure:",squash"`
+	middlewares.PingConfig    `mapstructure:",squash"`
 	FromDockerLabel           bool `mapstructure:"fromDockerLabel" default:"false"`
 }
 
@@ -528,4 +537,5 @@ func (c *LifecycleJobConfig) buildMiddlewares() {
 	c.LifecycleJob.Use(middlewares.NewSave(&c.SaveConfig))
 	c.LifecycleJob.Use(middlewares.NewMail(&c.MailConfig))
 	c.LifecycleJob.Use(middlewares.NewGotify(&c.GotifyConfig))
+	c.LifecycleJob.Use(middlewares.NewPing(&c.PingConfig))
 }

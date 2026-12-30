@@ -54,6 +54,18 @@ gotify-token = YourGotifyToken
 gotify-only-on-error = true
 ```
 
+#### Ping URL Monitoring
+
+Reports each run of a job to a service that uses Healthchecks.io-style ping URLs (Healthchecks.io, a self-hosted Healthchecks, or another service with the same URLs): `/start` when the job starts, the plain URL on success and `/fail` on failure. Set it per job, one check per job:
+
+```ini
+[job-exec "db-backup"]
+schedule = @daily
+container = postgres
+command = /backup.sh
+ping-url = https://hc-ping.com/your-check-uuid
+```
+
 ### Middleware Behavior
 
 Middlewares are executed in the following order:

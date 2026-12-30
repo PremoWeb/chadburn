@@ -253,6 +253,30 @@ save-folder = /var/log/chadburn
 save-only-on-error = false
 ```
 
+### Job Monitoring with Ping URLs
+
+Each job can report its runs to a monitoring service that uses Healthchecks.io-style ping URLs, such as [Healthchecks.io](https://healthchecks.io/), a self-hosted Healthchecks instance, or another service that accepts the same URLs, such as [Heartbell](https://heartbell.dev/?ref=chadburn). Set `ping-url` on the job:
+
+- `<ping-url>/start` is requested when the job starts.
+- `<ping-url>` is requested when the job succeeds.
+- `<ping-url>/fail` is requested when the job fails, with the error and the end of stderr as the body.
+
+The service then alerts you when a run fails, or when a run does not arrive on schedule, for example because Chadburn stopped. Use one check per job, with the same schedule as the job. A failed ping is logged and does not change the job's result.
+
+```ini
+[job-exec "db-backup"]
+schedule = @daily
+container = postgres
+command = /backup.sh
+ping-url = https://hc-ping.com/your-check-uuid
+```
+
+With Docker labels:
+
+```bash
+--label chadburn.job-exec.db-backup.ping-url="https://hc-ping.com/your-check-uuid"
+```
+
 ### Metrics (Experimental)
 
 Chadburn includes experimental support for Prometheus metrics, allowing you to monitor job executions and performance. When enabled, Chadburn exposes a metrics endpoint that can be scraped by Prometheus.
